@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Banking UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .bank-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .balance {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+    .deposit { background: #28a745; }
+    .withdraw { background: #dc3545; }
+    .message {
+      font-size: 0.9em;
+      color: #dc3545;
+      text-align: center;
+    }
+    /* Responsive layout */
+    @media (max-width: 500px) {
+      .bank-container {
+        width: 90%;
+      }
+      .buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bank-container">
+    <div class="balance">
+      <span>Balance:</span>
+      <span id="balance">₹0</span>
+    </div>
+    <input type="number" id="amount" placeholder="Enter amount">
+    <div class="buttons">
+      <button class="deposit" onclick="deposit()">Deposit</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    function deposit() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const message = document.getElementById('message');
+      if (isNaN(amount) || amount <= 0) {
+        message.textContent = "Please enter a valid deposit amount.";
+        return;
+      }
+      balance += amount;
+      document.getElementById('balance').textContent = `₹${balance}`;
+      message.textContent = "Deposit successful!";
+      message.style.color = "green";
+    }
+
+    function withdraw() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const message = document.getElementById('message');
+      if (isNaN(amount) || amount <= 0) {
+        message.textContent = "Please enter a valid withdrawal amount.";
+        return;
+      }
+      if (amount > balance) {
+        message.textContent = "Insufficient balance!";
+        message.style.color = "red";
+        return;
+      }
+      balance -= amount;
+      document.getElementById('balance').textContent = `₹${balance}`;
+      message.textContent = "Withdrawal successful!";
+      message.style.color = "green";
+    }
+  </script>
+</body>
+</html>
